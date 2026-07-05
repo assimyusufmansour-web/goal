@@ -1,0 +1,1340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>7-Day English Improvement Plan</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --paper: #faf6ef;
+    --cream: #f0e8d8;
+    --amber: #c8822a;
+    --amber-light: #e8a84a;
+    --rust: #8b3a1c;
+    --sage: #4a6741;
+    --slate: #3d4f5c;
+    --muted: #7a6e62;
+    --border: #d4c8b8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background-color: var(--paper);
+    color: var(--ink);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* Noise texture overlay */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 999;
+    opacity: 0.5;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background-color: var(--ink);
+    color: var(--paper);
+    padding: 60px 40px 50px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  header::after {
+    content: 'VOCABULARY';
+    position: absolute;
+    bottom: -30px;
+    right: -10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 140px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.04);
+    letter-spacing: -5px;
+    pointer-events: none;
+    white-space: nowrap;
+  }
+
+  .header-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--amber-light);
+    margin-bottom: 16px;
+  }
+
+  header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    line-height: 1.15;
+    max-width: 600px;
+  }
+
+  header h1 em {
+    font-style: italic;
+    color: var(--amber-light);
+  }
+
+  .header-meta {
+    margin-top: 24px;
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .meta-chip {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    padding: 6px 14px;
+    border-radius: 2px;
+    color: var(--cream);
+  }
+
+  /* ── LEGEND ── */
+  .legend {
+    background: var(--cream);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 40px;
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .legend-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-right: 8px;
+  }
+
+  .pos-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 2px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+  }
+
+  .pos-noun    { background: #dbeafe; color: #1e40af; }
+  .pos-verb    { background: #dcfce7; color: #166534; }
+  .pos-adj     { background: #fef9c3; color: #854d0e; }
+  .pos-adv     { background: #fce7f3; color: #9d174d; }
+  .pos-idiom   { background: #f3e8ff; color: #6b21a8; }
+  .pos-phrase  { background: #ffedd5; color: #9a3412; }
+
+  /* ── MAIN LAYOUT ── */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 48px 32px;
+  }
+
+  /* ── DAY CARDS ── */
+  .day-card {
+    margin-bottom: 56px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+    animation: fadeUp 0.5s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .day-card:nth-child(1) { animation-delay: 0.05s; }
+  .day-card:nth-child(2) { animation-delay: 0.10s; }
+  .day-card:nth-child(3) { animation-delay: 0.15s; }
+  .day-card:nth-child(4) { animation-delay: 0.20s; }
+  .day-card:nth-child(5) { animation-delay: 0.25s; }
+  .day-card:nth-child(6) { animation-delay: 0.30s; }
+  .day-card:nth-child(7) { animation-delay: 0.35s; }
+
+  .day-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 28px;
+    background: var(--ink);
+    color: var(--paper);
+  }
+
+  .day-number {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--amber-light);
+    text-transform: uppercase;
+    min-width: 48px;
+  }
+
+  .day-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .day-theme {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.18);
+    padding: 4px 12px;
+    border-radius: 2px;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+
+  .day-body {
+    padding: 28px 28px;
+    background: var(--paper);
+  }
+
+  /* ── SECTION TITLES ── */
+  .section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── FOCUS WORDS ── */
+  .focus-words {
+    margin-bottom: 28px;
+  }
+
+  .word-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .word-entry {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .word-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  /* ── SENTENCES ── */
+  .sentences-section {
+    margin-bottom: 28px;
+  }
+
+  .word-block {
+    margin-bottom: 20px;
+    padding: 16px 20px;
+    background: var(--cream);
+    border-left: 3px solid var(--amber);
+    border-radius: 0 2px 2px 0;
+  }
+
+  .word-block-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--rust);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .word-block ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .word-block li {
+    font-size: 14px;
+    color: var(--slate);
+    padding-left: 16px;
+    position: relative;
+  }
+
+  .word-block li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-size: 12px;
+  }
+
+  .word-block li em {
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+    color: var(--ink);
+    font-weight: 400;
+  }
+
+  /* ── ACTIVITIES ── */
+  .activities-section {
+    margin-bottom: 24px;
+  }
+
+  .activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .activity-item {
+    display: flex;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f5f0e8;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+  }
+
+  .activity-icon {
+    font-size: 16px;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .activity-text {
+    font-size: 14px;
+    color: var(--slate);
+    line-height: 1.6;
+  }
+
+  .activity-text strong {
+    color: var(--ink);
+  }
+
+  /* ── REPETITION REMINDER ── */
+  .reminder {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 18px;
+    background: var(--ink);
+    color: var(--cream);
+    border-radius: 2px;
+    font-size: 13px;
+  }
+
+  .reminder-icon { font-size: 16px; flex-shrink: 0; }
+
+  .reminder strong {
+    color: var(--amber-light);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  /* ── WEEKLY REVIEW ── */
+  .weekly-review {
+    border: 2px solid var(--amber);
+    border-radius: 3px;
+    overflow: hidden;
+    margin-top: 16px;
+  }
+
+  .weekly-review-header {
+    background: var(--amber);
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .weekly-review-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+
+  .weekly-review-body {
+    padding: 28px;
+    background: var(--paper);
+  }
+
+  .review-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+  }
+
+  .review-card {
+    padding: 18px 20px;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--cream);
+  }
+
+  .review-card h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--rust);
+    margin-bottom: 10px;
+  }
+
+  .review-card ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .review-card li {
+    font-size: 13.5px;
+    color: var(--slate);
+    padding-left: 14px;
+    position: relative;
+  }
+
+  .review-card li::before {
+    content: '◆';
+    position: absolute;
+    left: 0;
+    color: var(--amber);
+    font-size: 8px;
+    top: 4px;
+  }
+
+  /* ── VOCAB MASTER LIST ── */
+  .vocab-master {
+    margin-top: 48px;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .vocab-master-header {
+    background: var(--slate);
+    color: var(--paper);
+    padding: 18px 28px;
+  }
+
+  .vocab-master-header h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+  }
+
+  .vocab-master-header p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.6);
+    margin-top: 4px;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .vocab-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+
+  .vocab-table th {
+    background: var(--cream);
+    padding: 10px 16px;
+    text-align: left;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .vocab-table td {
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .vocab-table tr:last-child td { border-bottom: none; }
+
+  .vocab-table tr:hover td { background: var(--cream); }
+
+  .vocab-word-cell {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .vocab-def {
+    color: var(--slate);
+    max-width: 360px;
+  }
+
+  /* ── FOOTER NOTE ── */
+  .footer-note {
+    margin-top: 48px;
+    padding: 24px 28px;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    font-size: 13.5px;
+    color: var(--muted);
+    line-height: 1.7;
+  }
+
+  .footer-note strong { color: var(--ink); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    header { padding: 40px 20px; }
+    .legend { padding: 16px 20px; }
+    main { padding: 32px 16px; }
+    .day-body { padding: 20px 16px; }
+    .day-header { padding: 16px 20px; flex-wrap: wrap; }
+    .day-theme { margin-left: 0; }
+    .weekly-review-body { padding: 20px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-label">Personalized Learning Programme</div>
+  <h1>7-Day <em>English</em><br>Improvement Plan</h1>
+  <div class="header-meta">
+    <span class="meta-chip">Vocabulary Acquisition</span>
+    <span class="meta-chip">26 Core Words</span>
+    <span class="meta-chip">Practical Application</span>
+    <span class="meta-chip">Spaced Repetition</span>
+  </div>
+</header>
+
+<div class="legend">
+  <span class="legend-label">Word types:</span>
+  <span class="pos-tag pos-noun">noun</span>
+  <span class="pos-tag pos-verb">verb</span>
+  <span class="pos-tag pos-adj">adjective</span>
+  <span class="pos-tag pos-adv">adverb</span>
+  <span class="pos-tag pos-idiom">idiom</span>
+  <span class="pos-tag pos-phrase">phrase</span>
+</div>
+
+<main>
+
+  <!-- ══════ DAY 1 ══════ -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-number">Day 01</span>
+      <span class="day-title">Foundations — Meaning & Purpose</span>
+      <span class="day-theme">🌱 Nouns & Idioms</span>
+    </div>
+    <div class="day-body">
+      <div class="focus-words">
+        <div class="section-title">Focus Words</div>
+        <div class="word-list">
+          <div class="word-entry"><span class="word-name">fulfillment</span><span class="pos-tag pos-noun">noun</span></div>
+          <div class="word-entry"><span class="word-name">quality over quantity</span><span class="pos-tag pos-idiom">idiom</span></div>
+          <div class="word-entry"><span class="word-name">authentic</span><span class="pos-tag pos-adj">adjective</span></div>
+          <div class="word-entry"><span class="word-name">authenticity</span><span class="pos-tag pos-noun">noun</span></div>
+          <div class="word-entry"><span class="word-name">enthusiasm</span><span class="pos-tag pos-noun">noun</span></div>
+        </div>
+      </div>
+
+      <div class="sentences-section">
+        <div class="section-title">Example Sentences</div>
+
+        <div class="word-block">
+          <div class="word-block-title">fulfillment <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li>She found deep <em>fulfillment</em> in teaching others, not in earning awards.</li>
+            <li>Career <em>fulfillment</em> often comes from work that aligns with your core values.</li>
+            <li>Helping the community gave him a sense of <em>fulfillment</em> no salary could match.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">quality over quantity <span class="pos-tag pos-idiom">idiom</span></div>
+          <ul>
+            <li>When building friendships, she always chose <em>quality over quantity</em>.</li>
+            <li>The chef believed in <em>quality over quantity</em> — every dish used fewer, better ingredients.</li>
+            <li>For your vocabulary study, remember: <em>quality over quantity</em> means mastering ten words beats skimming fifty.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">authentic / authenticity <span class="pos-tag pos-adj">adjective</span> / <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li>The painting appeared old, but experts doubted its <em>authenticity</em>.</li>
+            <li>People trust her because she is refreshingly <em>authentic</em> in every conversation.</li>
+            <li>His <em>authenticity</em> on stage is what makes his performances unforgettable.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">enthusiasm <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li>She approached every challenge with genuine <em>enthusiasm</em>.</li>
+            <li>The team's <em>enthusiasm</em> for the new project was impossible to ignore.</li>
+            <li>Learning a language requires sustained <em>enthusiasm</em>, not just short bursts of effort.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activities-section">
+        <div class="section-title">Practice Activities</div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="activity-icon">✍️</span>
+            <div class="activity-text"><strong>Writing:</strong> Write 4–5 sentences describing a moment when you felt true <em>fulfillment</em>. Use the idiom <em>quality over quantity</em> to explain your reasoning.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🔍</span>
+            <div class="activity-text"><strong>Word Hunt:</strong> Open a news article or YouTube video description. Find one example each of <em>authentic</em> and <em>enthusiasm</em> (or near-synonyms). Note the context.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🗣️</span>
+            <div class="activity-text"><strong>Spoken Practice:</strong> Say each word aloud three times. Look up pronunciation on Merriam-Webster (merriam-webster.com) — pay special attention to <em>authenticity</em> (aw-then-TIS-i-tee).</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">📇</span>
+            <div class="activity-text"><strong>Flashcards:</strong> Create a flashcard (physical or on Anki/Quizlet) for each word: word on the front, a personal example sentence on the back.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reminder">
+        <span class="reminder-icon">🔁</span>
+        <div><strong>Repetition Reminder</strong>This is your first day — lay the foundation carefully. Tomorrow, review these 5 words before starting Day 2.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ DAY 2 ══════ -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-number">Day 02</span>
+      <span class="day-title">Action & Progress</span>
+      <span class="day-theme">⚡ Verbs & Nouns</span>
+    </div>
+    <div class="day-body">
+      <div class="focus-words">
+        <div class="section-title">Focus Words</div>
+        <div class="word-list">
+          <div class="word-entry"><span class="word-name">demonstrates</span><span class="pos-tag pos-verb">verb</span></div>
+          <div class="word-entry"><span class="word-name">certify</span><span class="pos-tag pos-verb">verb</span></div>
+          <div class="word-entry"><span class="word-name">anticipate</span><span class="pos-tag pos-verb">verb</span></div>
+          <div class="word-entry"><span class="word-name">momentum</span><span class="pos-tag pos-noun">noun</span></div>
+          <div class="word-entry"><span class="word-name">procrastination</span><span class="pos-tag pos-noun">noun</span></div>
+        </div>
+      </div>
+
+      <div class="sentences-section">
+        <div class="section-title">Example Sentences</div>
+
+        <div class="word-block">
+          <div class="word-block-title">demonstrates <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>The experiment <em>demonstrates</em> how temperature affects plant growth.</li>
+            <li>Completing this plan <em>demonstrates</em> real commitment to self-improvement.</li>
+            <li>Her calm handling of the crisis <em>demonstrates</em> strong leadership.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">certify <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>An independent lab must <em>certify</em> that the product is safe for children.</li>
+            <li>She studied hard to <em>certify</em> as a professional translator.</li>
+            <li>The document needs a notary to <em>certify</em> its authenticity.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">anticipate <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>We <em>anticipate</em> a busy season and have hired extra staff.</li>
+            <li>Good writers <em>anticipate</em> their readers' questions before they arise.</li>
+            <li>I didn't <em>anticipate</em> how challenging this course would be.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">momentum <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li>Once you build <em>momentum</em>, studying becomes effortless and habitual.</li>
+            <li>The campaign lost <em>momentum</em> after the scandal broke.</li>
+            <li>Small daily wins create the <em>momentum</em> needed for big changes.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">procrastination <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li><em>Procrastination</em> is often caused by fear of failure, not laziness.</li>
+            <li>Overcoming <em>procrastination</em> requires understanding what triggers it.</li>
+            <li>Just starting for two minutes can break the cycle of <em>procrastination</em>.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activities-section">
+        <div class="section-title">Practice Activities</div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="activity-icon">✍️</span>
+            <div class="activity-text"><strong>Paragraph Writing:</strong> Describe a goal you have, using <em>momentum</em>, <em>procrastination</em>, and <em>anticipate</em> in 4–6 sentences.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🔄</span>
+            <div class="activity-text"><strong>Contrast Exercise:</strong> Write one sentence where <em>momentum</em> is positive and one where the lack of it is a problem. Do the same for <em>procrastination</em>.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🎙️</span>
+            <div class="activity-text"><strong>Shadowing:</strong> Watch a 2-minute YouTube video on productivity. Pause when you hear <em>demonstrate</em>, <em>anticipate</em>, or any synonym. Repeat the sentence aloud.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">📇</span>
+            <div class="activity-text"><strong>Flashcard Update:</strong> Add today's 5 words to your flashcard deck. Review yesterday's 5 cards first — aim for 100% recall.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reminder">
+        <span class="reminder-icon">🔁</span>
+        <div><strong>Repetition Reminder</strong>Before starting today's cards, quiz yourself on Day 1: fulfillment, quality over quantity, authentic, authenticity, enthusiasm.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ DAY 3 ══════ -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-number">Day 03</span>
+      <span class="day-title">Precision & Description</span>
+      <span class="day-theme">🎨 Adjectives & Adverbs</span>
+    </div>
+    <div class="day-body">
+      <div class="focus-words">
+        <div class="section-title">Focus Words</div>
+        <div class="word-list">
+          <div class="word-entry"><span class="word-name">lucid</span><span class="pos-tag pos-adj">adjective</span></div>
+          <div class="word-entry"><span class="word-name">passionate</span><span class="pos-tag pos-adj">adjective</span></div>
+          <div class="word-entry"><span class="word-name">exaggerating</span><span class="pos-tag pos-verb">verb</span></div>
+          <div class="word-entry"><span class="word-name">alternatively</span><span class="pos-tag pos-adv">adverb</span></div>
+          <div class="word-entry"><span class="word-name">oral</span><span class="pos-tag pos-adj">adjective</span></div>
+        </div>
+      </div>
+
+      <div class="sentences-section">
+        <div class="section-title">Example Sentences</div>
+
+        <div class="word-block">
+          <div class="word-block-title">lucid <span class="pos-tag pos-adj">adjective</span></div>
+          <ul>
+            <li>Her <em>lucid</em> explanation of the theory made it accessible to beginners.</li>
+            <li>After the surgery, he was finally <em>lucid</em> enough to speak with the doctors.</li>
+            <li>A <em>lucid</em> dream is one in which the dreamer is aware they are dreaming.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">passionate <span class="pos-tag pos-adj">adjective</span></div>
+          <ul>
+            <li>She is <em>passionate</em> about ocean conservation and volunteers every weekend.</li>
+            <li>A <em>passionate</em> teacher can transform even the most reluctant learner.</li>
+            <li>Being <em>passionate</em> about your work makes the long hours feel worthwhile.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">exaggerating <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>She was <em>exaggerating</em> when she said she waited for hours — it was twenty minutes.</li>
+            <li>Stop <em>exaggerating</em> the problem; it's manageable if you break it into steps.</li>
+            <li>Advertisements are often guilty of <em>exaggerating</em> the benefits of products.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">alternatively <span class="pos-tag pos-adv">adverb</span></div>
+          <ul>
+            <li>You can submit the form online; <em>alternatively</em>, you may deliver it in person.</li>
+            <li><em>Alternatively</em>, we could reschedule the meeting for Thursday.</li>
+            <li>Take the highway; <em>alternatively</em>, the coastal road is slower but scenic.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">oral <span class="pos-tag pos-adj">adjective</span></div>
+          <ul>
+            <li>The professor gave students an <em>oral</em> exam instead of a written test.</li>
+            <li><em>Oral</em> traditions passed stories from generation to generation before writing existed.</li>
+            <li>Developing strong <em>oral</em> communication skills is essential for job interviews.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activities-section">
+        <div class="section-title">Practice Activities</div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="activity-icon">🎭</span>
+            <div class="activity-text"><strong>Role-Play:</strong> Imagine you are recommending a hobby to a friend. Write a short dialogue (6–8 lines) where you use <em>passionate</em>, <em>alternatively</em>, and <em>oral</em>.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">📰</span>
+            <div class="activity-text"><strong>Media Hunt:</strong> Find an advertisement (TV, social media, or print). Identify one claim that seems to be <em>exaggerating</em>. Write one sentence explaining it using the word.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">✍️</span>
+            <div class="activity-text"><strong>Contrast Sentences:</strong> Write a sentence where someone is being <em>lucid</em>, then write a contrasting sentence where they are confused or vague. Notice how the meaning changes.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🔁</span>
+            <div class="activity-text"><strong>Spaced Review:</strong> Go through your full flashcard deck from Days 1–2 (10 cards). Try to recall the word before flipping. Move any you forgot to a "review again" pile.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reminder">
+        <span class="reminder-icon">🔁</span>
+        <div><strong>Repetition Reminder</strong>Review Days 1–2 words: fulfillment, quality over quantity, authenticity, enthusiasm, demonstrates, certify, anticipate, momentum, procrastination.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ DAY 4 ══════ -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-number">Day 04</span>
+      <span class="day-title">Communication & Connection</span>
+      <span class="day-theme">🔗 Verbs & Phrases</span>
+    </div>
+    <div class="day-body">
+      <div class="focus-words">
+        <div class="section-title">Focus Words</div>
+        <div class="word-list">
+          <div class="word-entry"><span class="word-name">come across</span><span class="pos-tag pos-idiom">idiom</span></div>
+          <div class="word-entry"><span class="word-name">sync</span><span class="pos-tag pos-verb">verb</span></div>
+          <div class="word-entry"><span class="word-name">context</span><span class="pos-tag pos-noun">noun</span></div>
+          <div class="word-entry"><span class="word-name">accommodate</span><span class="pos-tag pos-verb">verb</span></div>
+          <div class="word-entry"><span class="word-name">integrate</span><span class="pos-tag pos-verb">verb</span></div>
+        </div>
+      </div>
+
+      <div class="sentences-section">
+        <div class="section-title">Example Sentences</div>
+
+        <div class="word-block">
+          <div class="word-block-title">come across <span class="pos-tag pos-idiom">idiom</span></div>
+          <ul>
+            <li>I <em>came across</em> a fascinating article about sleep science last night.</li>
+            <li>She can <em>come across</em> as serious, but she is actually very warm.</li>
+            <li>How you <em>come across</em> in an interview matters as much as your qualifications.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">sync <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>Let's <em>sync</em> our calendars so we don't schedule conflicting meetings.</li>
+            <li>The two teams were not in <em>sync</em>, which caused delays in the project.</li>
+            <li>Your phone automatically <em>syncs</em> data to the cloud when connected to Wi-Fi.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">context <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li>Without <em>context</em>, even a polite phrase can sound offensive.</li>
+            <li>Understanding the historical <em>context</em> of a novel deepens your appreciation of it.</li>
+            <li>She asked me to give more <em>context</em> before drawing any conclusions.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">accommodate <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>The new classroom was redesigned to <em>accommodate</em> students with disabilities.</li>
+            <li>Can the hotel <em>accommodate</em> a late check-out on Sunday?</li>
+            <li>Good managers <em>accommodate</em> different working styles within their teams.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">integrate <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>The app <em>integrates</em> with your calendar to schedule reminders automatically.</li>
+            <li>She quickly <em>integrated</em> into the new team and built strong relationships.</li>
+            <li>The goal is to <em>integrate</em> new vocabulary into natural, everyday speech.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activities-section">
+        <div class="section-title">Practice Activities</div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="activity-icon">🗣️</span>
+            <div class="activity-text"><strong>Conversation Simulation:</strong> Imagine you are welcoming a new colleague to your workplace. Write or say a short speech (5–7 sentences) using <em>accommodate</em>, <em>integrate</em>, and <em>come across</em>.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">✍️</span>
+            <div class="activity-text"><strong>Context Sentences:</strong> Take the word <em>context</em> and write two sentences: one where it means "background information" and one where it means "circumstances surrounding an event."</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">📱</span>
+            <div class="activity-text"><strong>Tech & Language:</strong> Write 3 sentences using <em>sync</em> in different contexts: technology, relationships, and teamwork.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">📇</span>
+            <div class="activity-text"><strong>Cumulative Flashcard Review:</strong> Run through all 20 cards from Days 1–3. Sort into "know well" and "need review." Spend extra time on "need review" cards.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reminder">
+        <span class="reminder-icon">🔁</span>
+        <div><strong>Repetition Reminder</strong>You're halfway through! Review all Days 1–3 words before studying today's set. Consistency now builds permanent memory.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ DAY 5 ══════ -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-number">Day 05</span>
+      <span class="day-title">Growth & Reflection</span>
+      <span class="day-theme">🧗 Adventure Vocabulary</span>
+    </div>
+    <div class="day-body">
+      <div class="focus-words">
+        <div class="section-title">Focus Words</div>
+        <div class="word-list">
+          <div class="word-entry"><span class="word-name">bouldering</span><span class="pos-tag pos-noun">noun</span></div>
+          <div class="word-entry"><span class="word-name">integration</span><span class="pos-tag pos-noun">noun</span></div>
+          <div class="word-entry"><span class="word-name">advertisements</span><span class="pos-tag pos-noun">noun</span></div>
+          <div class="word-entry"><span class="word-name">where you were</span><span class="pos-tag pos-phrase">phrase</span></div>
+          <div class="word-entry"><span class="word-name">persevere</span><span class="pos-tag pos-verb">verb</span></div>
+        </div>
+      </div>
+
+      <div class="sentences-section">
+        <div class="section-title">Example Sentences</div>
+
+        <div class="word-block">
+          <div class="word-block-title">bouldering <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li><em>Bouldering</em> is a form of rock climbing done without ropes, close to the ground.</li>
+            <li>She took up <em>bouldering</em> to build upper body strength and mental focus.</li>
+            <li>The <em>bouldering</em> gym downtown has routes for every skill level.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">integration <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li>The <em>integration</em> of new vocabulary into daily speech takes consistent practice.</li>
+            <li>Successful <em>integration</em> of the two teams required strong communication and trust.</li>
+            <li>Workplace <em>integration</em> is smoother when employees feel welcome and respected.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">advertisements <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li><em>Advertisements</em> often use emotional language to persuade consumers.</li>
+            <li>Digital <em>advertisements</em> are targeted based on your browsing history.</li>
+            <li>Many <em>advertisements</em> for fitness products rely on exaggerated before-and-after results.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">"where you were" <span class="pos-tag pos-phrase">phrase</span></div>
+          <ul>
+            <li>"Think about <em>where you were</em> a year ago — your progress is remarkable."</li>
+            <li>Recognising <em>where you were</em> helps you appreciate how far you've come.</li>
+            <li>It doesn't matter <em>where you were</em> before; what matters is where you choose to go.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">persevere <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>Even when progress felt slow, she chose to <em>persevere</em> with her studies.</li>
+            <li>The ability to <em>persevere</em> through difficulty is more valuable than natural talent.</li>
+            <li>He <em>persevered</em> through three rejections before finally landing his dream role.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activities-section">
+        <div class="section-title">Practice Activities</div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="activity-icon">🪞</span>
+            <div class="activity-text"><strong>Reflective Writing:</strong> Think about a skill you have developed. Write a paragraph using <em>where you were</em>, <em>integration</em>, and <em>persevere</em>. Focus on your journey, not just the result.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🎯</span>
+            <div class="activity-text"><strong>Critical Thinking — Ads:</strong> Find a real advertisement online. Write 3 sentences analysing it using the word <em>advertisements</em> and connecting it to <em>exaggerating</em> from Day 3.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🗣️</span>
+            <div class="activity-text"><strong>Oral Summary:</strong> Record yourself for 60–90 seconds explaining what <em>bouldering</em> is, as if to a friend who has never heard of it. Try to use <em>alternatively</em> and <em>passionate</em> from previous days.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">📇</span>
+            <div class="activity-text"><strong>Spaced Repetition Review:</strong> Open your full deck and test yourself on all 25 words studied so far. Mark confidence levels 1–3. Re-study any marked "1."</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reminder">
+        <span class="reminder-icon">🔁</span>
+        <div><strong>Repetition Reminder</strong>Review Days 1–4 before adding today's words. You now have 25 words — a strong vocabulary foundation. Keep building momentum!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ DAY 6 ══════ -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-number">Day 06</span>
+      <span class="day-title">Decision-Making & Value</span>
+      <span class="day-theme">💡 Critical Thinking</span>
+    </div>
+    <div class="day-body">
+      <div class="focus-words">
+        <div class="section-title">Focus Words</div>
+        <div class="word-list">
+          <div class="word-entry"><span class="word-name">what is holding you back</span><span class="pos-tag pos-phrase">phrase</span></div>
+          <div class="word-entry"><span class="word-name">justify</span><span class="pos-tag pos-verb">verb</span></div>
+          <div class="word-entry"><span class="word-name">reluctant</span><span class="pos-tag pos-adj">adjective</span></div>
+          <div class="word-entry"><span class="word-name">worthwhile</span><span class="pos-tag pos-adj">adjective</span></div>
+          <div class="word-entry"><span class="word-name">investment</span><span class="pos-tag pos-noun">noun</span></div>
+        </div>
+      </div>
+
+      <div class="sentences-section">
+        <div class="section-title">Example Sentences</div>
+
+        <div class="word-block">
+          <div class="word-block-title">"what is holding you back" <span class="pos-tag pos-phrase">phrase</span> — from full phrase: <em>what is holding you back from paying that much money</em></div>
+          <ul>
+            <li>"<em>What is holding you back from paying that much money</em> for this course?" he asked, genuinely curious.</li>
+            <li>When buying a premium product, ask yourself: <em>what is holding you back</em> — budget, doubt, or habit?</li>
+            <li>The salesperson's question — "<em>What is holding you back from paying that much money</em>?" — was designed to surface hidden objections.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">justify <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>You need to <em>justify</em> a high price by clearly showing its value.</li>
+            <li>How do you <em>justify</em> spending two hours on social media every day?</li>
+            <li>The results <em>justified</em> the company's risky investment in new technology.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">reluctant <span class="pos-tag pos-adj">adjective</span></div>
+          <ul>
+            <li>She was <em>reluctant</em> to spend that amount without reading more reviews first.</li>
+            <li>He felt <em>reluctant</em> to change, even when change was clearly necessary.</li>
+            <li>Being <em>reluctant</em> to invest in yourself can hold back personal growth.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">worthwhile <span class="pos-tag pos-adj">adjective</span></div>
+          <ul>
+            <li>Learning a second language is challenging but deeply <em>worthwhile</em>.</li>
+            <li>Any investment of time or money should feel <em>worthwhile</em> in the long run.</li>
+            <li>She found the extra effort <em>worthwhile</em> once she saw the results.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">investment <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li>Time spent building new skills is an <em>investment</em> in your future self.</li>
+            <li>Is this course a good <em>investment</em> given your current goals?</li>
+            <li>The best <em>investment</em> you can make is often in your own education.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activities-section">
+        <div class="section-title">Practice Activities</div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="activity-icon">💬</span>
+            <div class="activity-text"><strong>Key Phrase Activity — "What is holding you back from paying that much money?":</strong> Think of something expensive you have considered buying (a course, device, trip). Write a 6–8 sentence paragraph answering this question honestly. Use <em>reluctant</em>, <em>justify</em>, <em>worthwhile</em>, and <em>investment</em>.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🎭</span>
+            <div class="activity-text"><strong>Debate Role-Play:</strong> Write two sides of a short argument — one person saying the price is <em>worthwhile</em>, the other feeling <em>reluctant</em>. Use as many week's words as possible.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🔗</span>
+            <div class="activity-text"><strong>Word Web:</strong> Draw (or write) a word web connecting <em>investment</em> to at least 5 other words you've learned this week. Write a connecting sentence for each link.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">📇</span>
+            <div class="activity-text"><strong>Full Deck Review:</strong> Review all flashcards from Days 1–5. Aim to identify every word without hesitation. Move difficult words to the front of tomorrow's review.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reminder">
+        <span class="reminder-icon">🔁</span>
+        <div><strong>Repetition Reminder</strong>Review Days 1–5 before today's session. Tomorrow is the final day — prepare for a full weekly review. You're nearly there!</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ DAY 7 ══════ -->
+  <div class="day-card">
+    <div class="day-header">
+      <span class="day-number">Day 07</span>
+      <span class="day-title">Synthesis & Mastery</span>
+      <span class="day-theme">🏆 Full Integration</span>
+    </div>
+    <div class="day-body">
+      <div class="focus-words">
+        <div class="section-title">Focus Words — New + Reinforcement</div>
+        <div class="word-list">
+          <div class="word-entry"><span class="word-name">consolidate</span><span class="pos-tag pos-verb">verb</span></div>
+          <div class="word-entry"><span class="word-name">articulate</span><span class="pos-tag pos-verb">verb</span></div>
+          <div class="word-entry"><span class="word-name">nuance</span><span class="pos-tag pos-noun">noun</span></div>
+          <div class="word-entry"><span class="word-name">deliberate</span><span class="pos-tag pos-adj">adjective</span></div>
+          <div class="word-entry"><span class="word-name">+ All Week's Words</span><span class="pos-tag pos-idiom">review</span></div>
+        </div>
+      </div>
+
+      <div class="sentences-section">
+        <div class="section-title">Example Sentences — New Words</div>
+
+        <div class="word-block">
+          <div class="word-block-title">consolidate <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>Day 7 is designed to <em>consolidate</em> everything you've learned this week.</li>
+            <li>She took notes throughout the course to help <em>consolidate</em> her understanding.</li>
+            <li><em>Consolidating</em> knowledge through practice is more effective than re-reading.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">articulate <span class="pos-tag pos-verb">verb</span></div>
+          <ul>
+            <li>Being able to <em>articulate</em> your ideas clearly is a powerful professional skill.</li>
+            <li>She <em>articulated</em> her feelings calmly and without exaggerating.</li>
+            <li>Use the vocabulary you've learned this week to <em>articulate</em> complex thoughts.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">nuance <span class="pos-tag pos-noun">noun</span></div>
+          <ul>
+            <li>The <em>nuance</em> between <em>authentic</em> and <em>genuine</em> is subtle but important.</li>
+            <li>Good writing requires attention to <em>nuance</em>, not just surface meaning.</li>
+            <li>Understanding <em>nuance</em> in language helps you <em>come across</em> as a sophisticated speaker.</li>
+          </ul>
+        </div>
+
+        <div class="word-block">
+          <div class="word-block-title">deliberate <span class="pos-tag pos-adj">adjective</span></div>
+          <ul>
+            <li><em>Deliberate</em> practice — focused, intentional repetition — is the key to mastery.</li>
+            <li>Her choice of words was <em>deliberate</em>; every sentence had a purpose.</li>
+            <li>Be <em>deliberate</em> about which words you study: quality over quantity.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="activities-section">
+        <div class="section-title">Practice Activities</div>
+        <div class="activity-list">
+          <div class="activity-item">
+            <span class="activity-icon">📝</span>
+            <div class="activity-text"><strong>Synthesis Essay:</strong> Write a 150–200 word reflection on your week of learning. Use at least 12 of the week's vocabulary words naturally. Topics: What did you learn? What challenged you? What will you do differently going forward?</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🗣️</span>
+            <div class="activity-text"><strong>Oral Presentation (2 minutes):</strong> Record yourself giving a spoken summary of something you are passionate about — a hobby, goal, or belief. Try to include <em>fulfillment</em>, <em>authentic</em>, <em>momentum</em>, <em>lucid</em>, and <em>articulate</em>.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🧩</span>
+            <div class="activity-text"><strong>Word Grouping Challenge:</strong> Without looking at your notes, group all 30 vocabulary words by theme (e.g., "progress & action," "communication," "value & money"). This is active recall in action.</div>
+          </div>
+          <div class="activity-item">
+            <span class="activity-icon">🔮</span>
+            <div class="activity-text"><strong>Plan Your Next Week:</strong> Identify 5 new words you want to learn next week. For each, write one sentence showing why it connects to words you already know. Building vocabulary webs accelerates acquisition.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="reminder">
+        <span class="reminder-icon">🏆</span>
+        <div><strong>Final Day — Congratulations!</strong>Complete the Weekly Review below. Then schedule a 10-minute flashcard session for every 3 days going forward to maintain long-term retention.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ WEEKLY REVIEW ══════ -->
+  <div class="weekly-review">
+    <div class="weekly-review-header">
+      <h2>📚 Weekly Review Activities</h2>
+    </div>
+    <div class="weekly-review-body">
+      <p style="color: var(--muted); font-size: 14px; margin-bottom: 20px;">Complete these activities at the end of Day 7 — or revisit them any time you want to reinforce the full week's learning.</p>
+
+      <div class="review-grid">
+
+        <div class="review-card">
+          <h4>🎯 Active Recall Quiz</h4>
+          <ul>
+            <li>Cover the definitions on all flashcards. Say the meaning aloud before flipping.</li>
+            <li>Score yourself: aim for 80%+ without hints.</li>
+            <li>Any word missed twice goes into a dedicated "difficult words" deck.</li>
+          </ul>
+        </div>
+
+        <div class="review-card">
+          <h4>✍️ Paragraph Marathon</h4>
+          <ul>
+            <li>Write one 200-word paragraph that uses at least 15 words from the week.</li>
+            <li>Topic suggestion: describe a time you overcame procrastination to achieve something worthwhile.</li>
+            <li>Reread and underline every vocabulary word used.</li>
+          </ul>
+        </div>
+
+        <div class="review-card">
+          <h4>🔗 Synonym & Antonym Map</h4>
+          <ul>
+            <li>Pick 8 words from the week and find one synonym and one antonym for each.</li>
+            <li>Example: <em>lucid</em> → synonym: clear; antonym: vague.</li>
+            <li>Use a dictionary or thesaurus to verify your choices.</li>
+          </ul>
+        </div>
+
+        <div class="review-card">
+          <h4>🎙️ Spoken Conversation</h4>
+          <ul>
+            <li>Have a real or simulated conversation with a friend, language partner, or AI.</li>
+            <li>Challenge: use 10 vocabulary words naturally within the conversation.</li>
+            <li>Focus on <em>oral</em> fluency — don't read from notes.</li>
+          </ul>
+        </div>
+
+        <div class="review-card">
+          <h4>📰 Real-World Spotting</h4>
+          <ul>
+            <li>Read one English article or watch one English video (10–15 min).</li>
+            <li>Tally how many of your 30 words appear or are closely implied.</li>
+            <li>Write down each example sentence you find — context cements memory.</li>
+          </ul>
+        </div>
+
+        <div class="review-card">
+          <h4>📅 Long-Term Retention Plan</h4>
+          <ul>
+            <li>Review all cards at Day 10, Day 17, and Day 30 (spaced repetition).</li>
+            <li>Keep a vocabulary journal: one new example sentence per word per month.</li>
+            <li>Set a reminder to revisit this plan's key phrases in 2 weeks.</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════ MASTER VOCAB TABLE ══════ -->
+  <div class="vocab-master">
+    <div class="vocab-master-header">
+      <h3>Complete Vocabulary Reference</h3>
+      <p>All 30 words from this 7-day programme</p>
+    </div>
+    <table class="vocab-table">
+      <thead>
+        <tr>
+          <th>Word / Phrase</th>
+          <th>Type</th>
+          <th>Core Meaning</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="vocab-word-cell">fulfillment</td><td><span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">A deep sense of satisfaction from achieving something meaningful</td></tr>
+        <tr><td class="vocab-word-cell">quality over quantity</td><td><span class="pos-tag pos-idiom">idiom</span></td><td class="vocab-def">Prioritising value and depth over sheer amount</td></tr>
+        <tr><td class="vocab-word-cell">authentic / authenticity</td><td><span class="pos-tag pos-adj">adj</span> / <span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">Genuine, real, not fake; the quality of being genuine</td></tr>
+        <tr><td class="vocab-word-cell">enthusiasm</td><td><span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">Strong excitement or eager interest in something</td></tr>
+        <tr><td class="vocab-word-cell">demonstrates</td><td><span class="pos-tag pos-verb">verb</span></td><td class="vocab-def">Shows or proves clearly through actions or evidence</td></tr>
+        <tr><td class="vocab-word-cell">certify</td><td><span class="pos-tag pos-verb">verb</span></td><td class="vocab-def">To officially confirm or guarantee something is true or valid</td></tr>
+        <tr><td class="vocab-word-cell">anticipate</td><td><span class="pos-tag pos-verb">verb</span></td><td class="vocab-def">To expect or predict something before it happens</td></tr>
+        <tr><td class="vocab-word-cell">momentum</td><td><span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">The force or energy gained through continued movement or progress</td></tr>
+        <tr><td class="vocab-word-cell">procrastination</td><td><span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">Delaying or postponing tasks, often unnecessarily</td></tr>
+        <tr><td class="vocab-word-cell">lucid</td><td><span class="pos-tag pos-adj">adjective</span></td><td class="vocab-def">Expressed clearly; or mentally alert and coherent</td></tr>
+        <tr><td class="vocab-word-cell">passionate</td><td><span class="pos-tag pos-adj">adjective</span></td><td class="vocab-def">Having or showing intense enthusiasm or strong feelings</td></tr>
+        <tr><td class="vocab-word-cell">exaggerating</td><td><span class="pos-tag pos-verb">verb</span></td><td class="vocab-def">Describing something as larger, better, or worse than it really is</td></tr>
+        <tr><td class="vocab-word-cell">alternatively</td><td><span class="pos-tag pos-adv">adverb</span></td><td class="vocab-def">Used to introduce a different option or possibility</td></tr>
+        <tr><td class="vocab-word-cell">oral</td><td><span class="pos-tag pos-adj">adjective</span></td><td class="vocab-def">Relating to spoken language or the mouth</td></tr>
+        <tr><td class="vocab-word-cell">come across</td><td><span class="pos-tag pos-idiom">idiom</span></td><td class="vocab-def">To find by chance; or to give a certain impression to others</td></tr>
+        <tr><td class="vocab-word-cell">sync</td><td><span class="pos-tag pos-verb">verb</span></td><td class="vocab-def">To coordinate or align; to update data across devices simultaneously</td></tr>
+        <tr><td class="vocab-word-cell">context</td><td><span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">The circumstances or background in which something occurs</td></tr>
+        <tr><td class="vocab-word-cell">accommodate</td><td><span class="pos-tag pos-verb">verb</span></td><td class="vocab-def">To make room for; to adjust in order to meet someone's needs</td></tr>
+        <tr><td class="vocab-word-cell">integrate / integration</td><td><span class="pos-tag pos-verb">verb</span> / <span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">To combine parts into a whole; the process of combining</td></tr>
+        <tr><td class="vocab-word-cell">bouldering</td><td><span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">A style of rock climbing without ropes, on low rocks or indoor walls</td></tr>
+        <tr><td class="vocab-word-cell">advertisements</td><td><span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">Public notices or media designed to promote a product or service</td></tr>
+        <tr><td class="vocab-word-cell">where you were</td><td><span class="pos-tag pos-phrase">phrase</span></td><td class="vocab-def">A reference to a previous state or position; used in reflective speech</td></tr>
+        <tr><td class="vocab-word-cell">persevere</td><td><span class="pos-tag pos-verb">verb</span></td><td class="vocab-def">To continue despite difficulty or discouragement</td></tr>
+        <tr><td class="vocab-word-cell">what is holding you back</td><td><span class="pos-tag pos-phrase">phrase</span></td><td class="vocab-def">A question about obstacles or hesitations preventing action</td></tr>
+        <tr><td class="vocab-word-cell">justify</td><td><span class="pos-tag pos-verb">verb</span></td><td class="vocab-def">To show or prove something is right, reasonable, or necessary</td></tr>
+        <tr><td class="vocab-word-cell">reluctant</td><td><span class="pos-tag pos-adj">adjective</span></td><td class="vocab-def">Unwilling or hesitant; not eager to do something</td></tr>
+        <tr><td class="vocab-word-cell">worthwhile</td><td><span class="pos-tag pos-adj">adjective</span></td><td class="vocab-def">Worth the time, money, or effort spent; valuable enough to justify cost</td></tr>
+        <tr><td class="vocab-word-cell">investment</td><td><span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">Time, money, or effort spent with the expectation of future benefit</td></tr>
+        <tr><td class="vocab-word-cell">consolidate</td><td><span class="pos-tag pos-verb">verb</span></td><td class="vocab-def">To combine or strengthen into a solid, unified whole</td></tr>
+        <tr><td class="vocab-word-cell">articulate</td><td><span class="pos-tag pos-verb">verb</span></td><td class="vocab-def">To express ideas clearly and effectively in speech or writing</td></tr>
+        <tr><td class="vocab-word-cell">nuance</td><td><span class="pos-tag pos-noun">noun</span></td><td class="vocab-def">A subtle difference in meaning, expression, or feeling</td></tr>
+        <tr><td class="vocab-word-cell">deliberate</td><td><span class="pos-tag pos-adj">adjective</span></td><td class="vocab-def">Done intentionally, on purpose, with careful thought</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ══════ FOOTER NOTE ══════ -->
+  <div class="footer-note">
+    <strong>💡 Tips for Success:</strong> Adjust the pace to suit your learning style — it's fine to spend two days on one theme if needed. Always look up pronunciation on <strong>merriam-webster.com</strong> or <strong>forvo.com</strong> for every new word. Remember: <em>active recall</em> (trying to remember before checking) is far more effective than passive re-reading. Tools like <strong>Anki</strong> (free) use spaced repetition automatically — highly recommended for long-term vocabulary retention. Most importantly, use these words in real conversations and writing as soon as possible. Language lives in use, not in lists.
+  </div>
+
+</main>
+
+</body>
+</html>
